@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransBetCash - Votre partenaire fiable</title>
+    <link rel="stylesheet" href="Mejorpatner.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00b4ff">
+
+<link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+    <div id="loader">
+  <div class="spinner"></div>
+</div>
+
+
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <img src="logo1.PNG" alt="TransBetCash">
+            
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <nav id="navMenu">
+            <a href="#">Accueil</a>
+            
+        </nav>
+    </div>
+
+</header>
+
+
+
+
+<!-- SLIDER -->
+<div class="header-slider">
+    <img src="logo2.PNG" class="slide active">
+    <img src="logo3.PNG" class="slide">
+    <img src="logo4.PNG" class="slide">
+    <img src="logo5.PNG" class="slide">
+    <img src="logo6.PNG" class="slide">
+    <img src="logo7.PNG" class="slide">
+    <div class="overlay"></div>
+</div>
+
+<button id="installBtn" style="display:none;">
+Installer l’application
+</button>
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-content">
+        <h2>Dépôts & Retraits rapides et sécurisés</h2><br>
+
+        <div class="bet-links">
+            <a href="#">1XBET</a>
+            <a href="#">MELBET</a>
+            <a href="#">WINWINBET</a>
+            <a href="#">888STARZ</a>
+            <a href="#">LINEBET</a>
+        </div>
+
+        <div class="info-text">
+            Remplissez le formulaire pour un <span>dépôt</span> ou un <span>retrait</span>
+        </div>
+
+        <div class="operation-form">
+            <h3>Demande de transaction</h3>
+            <form id="transactionForm">
+
+                <select id="site" required>
+    <option value="">Sélectionnez le site de pari</option>
+    <option>1XBET</option>
+    <option>MELBET</option>
+    <option>LINEBET</option>
+    <option>888STARZ</option>
+    <option>WINWINBET</option>
+</select>
+
+                <input type="text" id="compte" placeholder="Identifiant du compte" required>
+
+                <select id="type" required>
+                    <option value="">Type d'opération</option>
+                    <option>Dépôt</option>
+                    <option>Retrait</option>
+                </select>
+
+                <input type="number" id="montant" placeholder="Montant (FCFA)" required>
+
+                <select id="paiement" required>
+                    <option value="">Moyen de paiement</option>
+                    <option>MTN MoMo</option>
+                    <option>Moov Money</option>
+                    <option>Celtiis Cash</option>
+                </select>
+
+                <button type="submit">Envoyer la demande</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="bloc">
+
+<section id="services" class="services">
+    <div class="container">
+        <h2>Nos Services</h2>
+        <div class="service-box">
+            <div class="card">Dépôt rapide</div>
+            <div class="card">Retrait sécurisé</div>
+            <div class="card">Support client 24/7</div>
+        </div>
+    </div>
+</section>
+
+<section id="partenaires" class="partners">
+    <div class="container">
+        <h2>Nos Partenaires</h2><br>
+        <div class="partners-list">
+            <span>1XBET</span>
+            <span>MELBET</span>
+            <span>WINWINBET</span>
+            <span>888STARZ</span>
+            <span>LINEBET</span>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 TransBetCash - Tous droits réservés</p>
+    <p>WhatsApp : +229 01 62 00 31 65</p>
+</footer>
+
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".slide");
+  let index = 0;
+
+  if(slides.length > 0){
+    slides[0].classList.add("active");
+
+    setInterval(() => {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 4000);
+  }
+});
+</script>
+
+<script>
+
+function toggleMenu(){
+    document.getElementById("navMenu").classList.toggle("active");
+}
+
+document.getElementById("transactionForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+const site = document.getElementById("site").value;
+const compte = document.getElementById("compte").value;
+const type = document.getElementById("type").value;
+const montant = document.getElementById("montant").value;
+const paiement = document.getElementById("paiement").value;
+
+    
+const message =
+`🟢 MEJOR PARTNER - DEMANDE DE TRANSACTION
+
+📌 Site : ${site}
+👤 Compte : ${compte}
+🔁 Opération : ${type}
+💰 Montant : ${montant} FCFA
+📲 Paiement : ${paiement}`;
+
+    window.open(
+      "https://wa.me/22962003165?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+});
+
+</script>
+
+
+<script>
+
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = "block";
+});
+
+installBtn.addEventListener("click", async () => {
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  }
+});
+</script>
+
+
+
+</script>
+
+</body>
+</html>
+
+
